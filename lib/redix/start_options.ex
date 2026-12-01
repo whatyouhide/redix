@@ -285,7 +285,7 @@ defmodule Redix.StartOptions do
           **at random**.
           """
         ],
-        verify_role_check: [
+        verify_role: [
           type: :boolean,
           default: true,
           doc: """
@@ -294,6 +294,8 @@ defmodule Redix.StartOptions do
           when reconnecting. With `false`, Redix trusts the address reported by Sentinel.
           If Sentinel reports a stale address during failover, Redix may connect to a
           server whose role differs from the requested role.
+
+          *Available since v1.10.1.*
           """
         ],
         socket_opts: [

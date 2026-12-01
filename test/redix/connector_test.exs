@@ -246,7 +246,7 @@ defmodule Redix.ConnectorTest do
                sentinels: [[host: sentinel.host, port: sentinel.port]],
                group: "main",
                role: role,
-               verify_role_check: false
+               verify_role: false
              ]}
           )
 

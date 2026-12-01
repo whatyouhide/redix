@@ -403,7 +403,7 @@ defmodule Redix.Connector do
   end
 
   defp maybe_verify_server_role(server_socket, opts, sentinel_opts) do
-    if Keyword.get(sentinel_opts, :verify_role_check, true) do
+    if Keyword.get(sentinel_opts, :verify_role, true) do
       verify_server_role(server_socket, opts, sentinel_opts)
     else
       :ok

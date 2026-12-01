@@ -37,7 +37,7 @@ defmodule Redix do
   attempt to connect to each of the specified sentinels in the given order. When it manages to
   connect to a sentinel, it will ask that sentinel for the address of the primary for the given
   primary group. Then, it will connect to the reported address. By default, Redix confirms the
-  server's role with the `ROLE` command. Set `verify_role_check: false` in the `:sentinel` options to
+  server's role with the `ROLE` command. Set `verify_role: false` in the `:sentinel` options to
   skip this check for either role. If an attempt fails, Redix tries the next sentinel in the list.
 
   All of this happens in case of disconnections as well. If there's a disconnection, the whole
