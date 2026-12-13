@@ -145,7 +145,7 @@ Redix is released under the MIT license. See the [license file](LICENSE.txt).
 
 [docs]: http://hexdocs.pm/redix
 [redis]: http://redis.io
-[redis-sentinel]: https://redis.io/topics/sentinel
+[redis-sentinel]: https://redis.io/docs/latest/operate/oss_and_stack/management/sentinel
 [castore]: https://github.com/ericmj/castore
 [docs-ssl]: https://hexdocs.pm/redix/Redix.html#module-ssl
 [docs-reconnections]: http://hexdocs.pm/redix/reconnections.html
