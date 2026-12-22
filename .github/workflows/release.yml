@@ -1,0 +1,41 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+
+jobs:
+  release:
+    name: Release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    # The GitHub environment that the workload identity on hex.pm names.
+    environment: release
+    permissions:
+      # Create the GitHub release.
+      contents: write
+      # The OIDC token that "mix hex.publish" exchanges with Workload Identity.
+      id-token: write
+
+    # This job can publish the package, so pin every action to a full commit SHA.
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install OTP and Elixir
+        uses: erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124 # v1.24.1
+        with:
+          otp-version: "28"
+          elixir-version: "1.20"
+
+      - name: Publish to Hex and create the GitHub release
+        uses: hexpm/release-action@5d8fc8067d9fcfa24516c0e051dbc170ac435fbd # v1.0.0
