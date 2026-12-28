@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.11.0
+
+  * Add the `:verify_role` option when connecting to a Redis Sentinel setup to skip the `ROLE` command. With `verify_role: true`, Redix trusts the address reported by Sentinel.
+  * Support explicit `nil` as a value for the `:password` option (in various places).
+
 ## v1.10.0
 
   * Add the `:retry_on_auth_error` connection option, which lets you retry connection attempts even when the Redis server returns an authentication error. This is useful when credentials are not static and need to be fetched dynamically from somewhere (think of a temporary token); in those cases, retrying is helpful as credentials "become ready". A good use ase is described in [issue #354](https://github.com/whatyouhide/redix/issues/354).
