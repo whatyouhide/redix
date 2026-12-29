@@ -86,5 +86,6 @@ defmodule Redix.URI do
 
   defp enable_ssl_if_secure_scheme(opts, scheme) when scheme in ["rediss", "valkeys"],
     do: Keyword.put(opts, :ssl, true)
+
   defp enable_ssl_if_secure_scheme(opts, _scheme), do: opts
 end
