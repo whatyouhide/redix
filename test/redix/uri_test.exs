@@ -7,7 +7,7 @@ defmodule Redix.URITest do
 
   describe "to_start_options/1" do
     test "invalid scheme" do
-      message = "expected scheme to be redis://, valkey://, or rediss://, got: foo://"
+      message = "expected scheme to be redis://, rediss://, valkey://, or valkeys://, got: foo://"
 
       assert_raise ArgumentError, message, fn ->
         to_start_options("foo://example.com")
@@ -108,6 +108,16 @@ defmodule Redix.URITest do
       assert is_nil(opts[:port])
       assert is_nil(opts[:database])
       assert is_nil(opts[:password])
+    end
+
+    test "accepts valkeys scheme" do
+      opts = to_start_options("valkeys://username:password@example.com:6380/2")
+      assert opts[:host] == "example.com"
+      assert opts[:ssl] == true
+      assert opts[:port] == 6380
+      assert opts[:database] == 2
+      assert opts[:username] == "username"
+      assert opts[:password] == "password"
     end
   end
 end

@@ -204,6 +204,7 @@ defmodule Redix do
     * `redis://example.com:6380/1`
     * `rediss://example.com:6380/1` (for SSL connections)
     * `valkey://example.com:6380/1` (for [Valkey](https://valkey.io/) connections)
+    * `valkeys://example.com:6380/1` (for Valkey connections over SSL)
 
   The only mandatory thing when using URIs is the host. All other elements are optional
   and their default value can be found in the "Options" section below.

@@ -15,7 +15,8 @@ defmodule Redix.URI do
   > #### Valkey {: .tip}
   >
   > URIs also work with [Valkey](https://valkey.io/), a Redis-compatible in-memory key-value
-  > store. Use `valkey://` as the scheme instead of `redis://`.
+  > store. Use `valkey://` as the scheme instead of `redis://`, or `valkeys://` instead of
+  > `rediss://` for SSL connections.
 
   ## Examples
 
@@ -31,9 +32,9 @@ defmodule Redix.URI do
   def to_start_options(uri) when is_binary(uri) do
     %URI{host: host, port: port, scheme: scheme} = uri = URI.parse(uri)
 
-    unless scheme in ["redis", "rediss", "valkey"] do
+    unless scheme in ["redis", "rediss", "valkey", "valkeys"] do
       raise ArgumentError,
-            "expected scheme to be redis://, valkey://, or rediss://, got: #{scheme}://"
+            "expected scheme to be redis://, rediss://, valkey://, or valkeys://, got: #{scheme}://"
     end
 
     {username, password} = username_and_password(uri)
@@ -83,6 +84,8 @@ defmodule Redix.URI do
   defp put_if_not_nil(opts, _key, nil), do: opts
   defp put_if_not_nil(opts, key, value), do: Keyword.put(opts, key, value)
 
-  defp enable_ssl_if_secure_scheme(opts, "rediss"), do: Keyword.put(opts, :ssl, true)
+  defp enable_ssl_if_secure_scheme(opts, scheme) when scheme in ["rediss", "valkeys"],
+    do: Keyword.put(opts, :ssl, true)
+
   defp enable_ssl_if_secure_scheme(opts, _scheme), do: opts
 end
